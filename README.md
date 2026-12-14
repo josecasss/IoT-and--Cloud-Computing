@@ -21,7 +21,7 @@ An IoT system for student dorms that shows which washing machines and dryers are
 
 In student dormitories, residents often carry their laundry down to the laundry room only to find every machine busy. They waste a trip, come back later, and sometimes find the machine still full of someone else's finished laundry.
 
-**Smart Laundry** fixes this. Each washing machine and dryer gets a small IoT sensor that reports its state to the cloud over MQTT. A web app shows residents in real time how many machines are available, and sends them a notification when their cycle ends.
+**Smart Laundry** fixes this. Each washing machine and dryer gets a small IoT sensor that reports its state to the cloud over MQTT. A web app, which students can install on their phone like a normal app (PWA), shows residents in real time how many machines are available and sends them a notification when their cycle ends.
 
 ### 💡 The idea in one story
 
@@ -40,6 +40,7 @@ In student dormitories, residents often carry their laundry down to the laundry 
 | 🟢 | **Live availability** | See which machines are free, running, finished or out of order, updated within seconds. |
 | 🔢 | **Free machine counter** | "2 of 6 machines free" at a glance, before you leave your room. |
 | 🙋 | **Claim a machine** | Link a running cycle to your account by tapping the machine in the app (or scanning its QR code). |
+| 📲 | **Installable app (PWA)** | Add the web app to your phone's home screen and use it like a normal app. No app store needed. |
 | 🔔 | **"Laundry done" notification** | Get a push notification on your phone or browser the moment your cycle ends. |
 | 📊 | **Usage statistics** | Busiest hours and cycle history, so the dorm can plan maintenance and capacity. |
 | 🛠️ | **Admin panel** | Add machines, mark them out of order, see the state of the whole laundry room. |
@@ -55,7 +56,7 @@ flowchart LR
     H --> F["⚡ Azure Function"]
     F --> D[("🐘 PostgreSQL")]
     A["🚀 REST API<br/>(FastAPI)"] <--> D
-    W["💻 Web app"] -- HTTPS --> A
+    W["📲 Web app (PWA)"] -- HTTPS --> A
     A -- Web Push --> U["📱 Student"]
     U --> W
 ```
@@ -64,7 +65,7 @@ flowchart LR
 2. **Send:** the sensor publishes its state over **MQTT** to **Azure IoT Hub**, which authenticates every machine with its own identity.
 3. **Process:** an **Azure Function** reacts to each message, updates the machine state and records the wash cycle in **PostgreSQL**.
 4. **Notify:** when a machine goes from `RUNNING` to `DONE`, the backend sends a **push notification** to the student who claimed it.
-5. **Show:** the **web app** calls the **REST API** and shows the live state of the laundry room.
+5. **Show:** the **web app (PWA)** calls the **REST API** and shows the live state of the laundry room.
 
 ### Machine states
 
@@ -96,8 +97,8 @@ flowchart LR
 | **Data processing** | Azure Functions (Python) | Serverless, runs only when a message arrives, native IoT Hub trigger. |
 | **Database** | Azure Database for PostgreSQL | Relational data (machines, cycles, users), open source, managed by Azure. |
 | **Backend** | Python + FastAPI on Azure App Service | Simple modular monolith with automatic Swagger docs. |
-| **Frontend** | HTML / CSS / JavaScript on Azure Storage static website | Lightweight, cheap, no server needed. |
-| **Notifications** | Web Push | Works on phones and desktops without a native app. |
+| **Frontend** | HTML / CSS / JavaScript as a PWA (web manifest + service worker) on Azure Storage static website | Installable on phones like an app, lightweight, cheap, no server needed. Follows the web frontend pattern from class. |
+| **Notifications** | Web Push (received by the PWA service worker) | Works on Android, desktop and iPhone (iOS 16.4+, when the app is installed) without a native app. |
 | **Infrastructure as Code** | Terraform | Whole environment reproducible with one command. |
 | **Security** | Azure Key Vault, managed identities, HTTPS / TLS | No secrets in code, encrypted traffic end to end. |
 
@@ -126,7 +127,7 @@ smart-laundry/
 ├── simulator/        # Python script that simulates the machine sensors
 ├── functions/        # Azure Function: IoT Hub → PostgreSQL
 ├── api/              # FastAPI backend (REST API + Swagger)
-├── frontend/         # Static web app
+├── frontend/         # Static web app (PWA)
 ├── database/         # SQL schema and seed data
 ├── infra/            # Terraform code
 └── docs/             # Architecture diagrams, cost estimate
@@ -137,7 +138,7 @@ smart-laundry/
 ## 🗺️ Roadmap
 
 - [x] **Task 1:** Business context
-- [ ] **Task 2:** C4 architecture diagram (System Context + Container)
+- [x] **Task 2:** C4 architecture diagram (System Context + Container): [`docs/architecture/smart-laundry-c4.drawio`](docs/architecture/smart-laundry-c4.drawio)
 - [ ] **Task 3:** MQTT broker service (Azure IoT Hub)
 - [ ] **Task 4:** IoT device simulator
 - [ ] **Task 5:** Data storage (PostgreSQL + ingestion function)
