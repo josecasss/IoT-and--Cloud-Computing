@@ -88,6 +88,20 @@ flowchart LR
 
 ---
 
+## 🏛️ Architecture (C4)
+
+The images below are `.drawio.svg` files: GitHub shows them as pictures, and you can open them in [diagrams.net](https://app.diagrams.net) to edit them. The full two-page model, with the link from System Context to Containers, is in [`docs/architecture/smart-laundry-c4.drawio`](docs/architecture/smart-laundry-c4.drawio).
+
+### System Context
+
+![C4 System Context diagram](docs/architecture/c4-system-context.drawio.svg)
+
+### Containers
+
+![C4 Container diagram](docs/architecture/c4-container.drawio.svg)
+
+---
+
 ## 🧰 Tech stack
 
 | Layer | Technology | Why |
