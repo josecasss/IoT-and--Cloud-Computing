@@ -88,6 +88,20 @@ flowchart LR
 
 ---
 
+## 🏛️ Architecture (C4)
+
+The full C4 model is in [`docs/architecture/smart-laundry-c4.drawio`](docs/architecture/smart-laundry-c4.drawio) (open it in [diagrams.net](https://app.diagrams.net)).
+
+### System Context
+
+![C4 System Context diagram](docs/architecture/c4-system-context.svg)
+
+### Containers
+
+![C4 Container diagram](docs/architecture/c4-container.svg)
+
+---
+
 ## 🧰 Tech stack
 
 | Layer | Technology | Why |
