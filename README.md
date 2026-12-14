@@ -137,7 +137,7 @@ smart-laundry/
 ## 🗺️ Roadmap
 
 - [x] **Task 1:** Business context
-- [ ] **Task 2:** C4 architecture diagram (System Context + Container)
+- [x] **Task 2:** C4 architecture diagram (System Context + Container): [`docs/architecture/smart-laundry-c4.drawio`](docs/architecture/smart-laundry-c4.drawio)
 - [ ] **Task 3:** MQTT broker service (Azure IoT Hub)
 - [ ] **Task 4:** IoT device simulator
 - [ ] **Task 5:** Data storage (PostgreSQL + ingestion function)
