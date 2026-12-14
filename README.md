@@ -13,8 +13,6 @@ An IoT system for student dorms that shows which washing machines and dryers are
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
 
-*University project · IoT & Cloud Computing · Collegium Da Vinci (CDV) · 2026/2027*
-
 </div>
 
 ---
@@ -160,7 +158,5 @@ smart-laundry/
 | **Firat Suer** |
 
 <div align="center">
-
-Made with ☕ and 🧺 for the **IoT & Cloud Computing** course at **Collegium Da Vinci**.
 
 </div>
