@@ -71,8 +71,8 @@ flowchart LR
 
 ```
   FREE ──(cycle starts)──▶ RUNNING ──(cycle ends)──▶ DONE ──(laundry removed)──▶ FREE
-                                                                   
-  any state ──(admin)──▶ OUT_OF_ORDER
+
+  any state ──(admin)──▶ OUT_OF_ORDER ──(admin, when fixed)──▶ FREE
 ```
 
 ### Example MQTT message
@@ -136,8 +136,10 @@ Full interactive documentation is available at **`/docs`** (Swagger UI) once the
 
 ## 📁 Repository structure
 
+This is the planned layout: each folder is added as its task on the roadmap is done.
+
 ```
-smart-laundry/
+IoT-and--Cloud-Computing/
 ├── simulator/        # Python script that simulates the machine sensors
 ├── functions/        # Azure Function: IoT Hub → PostgreSQL
 ├── api/              # FastAPI backend (REST API + Swagger)
@@ -171,7 +173,3 @@ smart-laundry/
 | **Freddy Casas Mejia** |
 | **Ali Katranci** |
 | **Firat Suer** |
-
-<div align="center">
-
-</div>
